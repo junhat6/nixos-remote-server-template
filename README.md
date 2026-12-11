@@ -2,7 +2,7 @@
 
 使わなくなったノート PC を、NixOS で「ふたを閉じたまま置いておけるリモートの開発サーバー」にする設定の雛形です。
 
-- ssh（鍵だけ）・画面共有（RDP）は Tailscale の中からだけ届く
+- 画面共有（RDP）と常駐サービスは Tailscale の中からだけ届く。ssh は鍵だけ（22 番は NixOS の既定で LAN にも開く。`bootstrap.nix` の `openFirewall = false;` で Tailscale だけにできる）
 - ふたを閉じても止まらず、毎朝 4:00 に自動で再起動して、人が触らずに元に戻る
 - 設定は Git で持ち、入れ直せる
 

@@ -28,6 +28,8 @@ in
           PasswordAuthentication = false;
           KbdInteractiveAuthentication = false;
         };
+        # 既定では 22 番が LAN にも開く。ssh も Tailscale からだけにするなら次の行を有効に。
+        # openFirewall = false;
       };
       services.tailscale.enable = true;
       networking.firewall.trustedInterfaces = [ "tailscale0" ];

@@ -1,0 +1,20 @@
+# ~/.config/systemd/user/my-app.service
+# 常駐サービスを Tailscale のアドレスだけで待ち受けさせる例。
+# 起動直後は tailscale0 にまだアドレスが無いので、付くまで待ってから起動する。
+[Unit]
+Description=My app (listens on the Tailscale address only)
+After=network-online.target
+
+[Service]
+Environment=TS_IP=100.x.y.z
+# ↑ ここを自分の値に（tailscale ip -4 の値）
+Environment=PATH=%h/.local/bin:/run/wrappers/bin:/run/current-system/sw/bin
+ExecStartPre=/bin/sh -c 'i=0; until ip -4 addr show tailscale0 2>/dev/null | grep -q "inet ${TS_IP}"; do i=$((i+1)); [ $i -gt 150 ] && exit 1; sleep 2; done'
+# ↓ ここを自分の値に（待ち受けるアドレスを ${TS_IP} にして起動するコマンド）
+ExecStart=%h/.local/bin/my-app --bind ${TS_IP} --port 8080
+TimeoutStartSec=330
+Restart=always
+RestartSec=15
+
+[Install]
+WantedBy=default.target
